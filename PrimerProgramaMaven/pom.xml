@@ -39,6 +39,19 @@
                     </archive>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <mainClass>edu.itszn.primerprogramamaven.App</mainClass>
+                    <arguments>
+                        <argument>8</argument>
+                        <argument>+</argument>
+                        <argument>2</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
     <properties>
