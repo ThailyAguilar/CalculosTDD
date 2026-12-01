@@ -2,6 +2,29 @@ package edu.itszn.primerprogramamaven;
 //Hola soy thaily
 public class Calculos {
 
+    /** Suma dos números. */
+    double sumar(double a, double b) {
+        return a + b;
+    }
+
+    /** Resta el segundo número del primero. */
+    double restar(double a, double b) {
+        return a - b;
+    }
+
+    /** Multiplica dos números. */
+    double multiplicar(double a, double b) {
+        return a * b;
+    }
+
+    /** Divide el primer número entre el segundo. */
+    double dividir(double a, double b) {
+        if (b == 0.0) {
+            throw new IllegalArgumentException("No se puede dividir entre cero.");
+        }
+        return a / b;
+    }
+
     /**
      * *
      * Calcula la sumatoria de los numeros entre "x" a "y", incluyendolas

@@ -4,6 +4,8 @@
 //Hola soy Thai
 package edu.itszn.primerprogramamaven;
 
+import java.util.Scanner;
+
 /**
  *
  * @author Darre
@@ -11,11 +13,39 @@ package edu.itszn.primerprogramamaven;
 public class App {
 
     public static void main(String[] args) {
-        Calculos mCal = new Calculos();
+        Scanner entrada = new Scanner(System.in);
+        Calculos calculos = new Calculos();
 
-        System.out.println("Suma entre 2 y 4 " + mCal.sumarSerie(2, 4));
-        System.out.println("Absoluto de -3 " + mCal.absoluto(-3));
-        System.out.println("Vocales de 'murcielago' " + mCal.vocales("murcielago"));
-        System.out.println("Invertir de 'hola mundo' " + mCal.invertir("hola mundo"));
+        System.out.println("Mini calculadora (+, -, *, /)");
+        System.out.print("Primer número: ");
+        double primero = entrada.nextDouble();
+        System.out.print("Operación: ");
+        String operacion = entrada.next();
+        System.out.print("Segundo número: ");
+        double segundo = entrada.nextDouble();
+
+        try {
+            double resultado;
+            switch (operacion) {
+                case "+":
+                    resultado = calculos.sumar(primero, segundo);
+                    break;
+                case "-":
+                    resultado = calculos.restar(primero, segundo);
+                    break;
+                case "*":
+                    resultado = calculos.multiplicar(primero, segundo);
+                    break;
+                case "/":
+                    resultado = calculos.dividir(primero, segundo);
+                    break;
+                default:
+                    System.out.println("Operación no válida.");
+                    return;
+            }
+            System.out.println("Resultado: " + resultado);
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
+        }
     }
 }

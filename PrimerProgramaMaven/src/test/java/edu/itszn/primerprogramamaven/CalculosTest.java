@@ -18,6 +18,31 @@ public class CalculosTest {
     public CalculosTest() {
     }
 
+    @Test
+    public void testSumar() {
+        assertEquals(7.5, instance.sumar(3.0, 4.5), 0.000001);
+    }
+
+    @Test
+    public void testRestar() {
+        assertEquals(-1.5, instance.restar(3.0, 4.5), 0.000001);
+    }
+
+    @Test
+    public void testMultiplicar() {
+        assertEquals(-13.5, instance.multiplicar(-3.0, 4.5), 0.000001);
+    }
+
+    @Test
+    public void testDividir() {
+        assertEquals(2.0, instance.dividir(9.0, 4.5), 0.000001);
+    }
+
+    @Test
+    public void testDividirEntreCero() {
+        assertThrows(IllegalArgumentException.class, () -> instance.dividir(9.0, 0.0));
+    }
+
    
     /**
      * Test of sumarSerie method, of class Calculos.
